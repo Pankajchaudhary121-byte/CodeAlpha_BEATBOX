@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BEATBOX - A modern music player">
+    <title>BEATBOX | Music Player</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">B</div>
+            <span>BEAT<span class="logo-light">BOX</span></span>
+        </div>
+
+        <div class="sidebar-label">MENU</div>
+
+        <button class="nav-item active">
+            <span>⌂</span> Home
+        </button>
+
+        <button class="nav-item" id="playlist-nav">
+            <span>♫</span> My Playlist
+        </button>
+
+        <div class="sidebar-label">YOUR MUSIC</div>
+
+        <div class="music-note">
+            <span>♪</span>
+            <div>
+                <strong>Music is life</strong>
+                <p>Feel every beat.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-label">NOW PLAYING</div>
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                MUSIC PLAYER READY
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">WORKSPACE / MUSIC PLAYER</div>
+                <h2>Music Player</h2>
+            </div>
+
+            <div class="top-actions">
+                <span class="status">
+                    <span class="status-dot"></span>
+                    SYSTEM READY
+                </span>
+            </div>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">YOUR MUSIC. YOUR WORLD.</span>
+
+                <h1>Feel the beat.<br>
+                    <span>Live the music.</span>
+                </h1>
+
+                <p>
+                    Discover your rhythm and enjoy every moment
+                    with your personal music space.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">
+                <div class="sound-wave">
+                    <i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i><i></i>
+                    <i></i><i></i><i></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+
+            <!-- PLAYER -->
+            <div class="player-card">
+
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">LISTENING SPACE</span>
+                        <h3>Now Playing</h3>
+                    </div>
+
+                    <span class="mode-badge">BEATBOX / 001</span>
+                </div>
+
+                <div class="album-container">
+                    <img id="cover"
+                         src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600"
+                         alt="Album artwork">
+
+                    <div class="playing-indicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="song-info">
+                    <h2 id="song-title">Dreams</h2>
+                    <p id="song-artist">Electronic Vibes</p>
+                </div>
+
+                <!-- PROGRESS -->
+                <div class="progress-section">
+                    <input type="range" id="progress"
+                           min="0" max="100" value="0">
+
+                    <div class="time-info">
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+
+                <!-- CONTROLS -->
+                <div class="controls">
+
+                    <button id="shuffle" class="small-control"
+                            title="Shuffle">⤨</button>
+
+                    <button id="prev" class="control-btn"
+                            title="Previous">⏮</button>
+
+                    <button id="play" class="play-btn"
+                            title="Play">▶</button>
+
+                    <button id="next" class="control-btn"
+                            title="Next">⏭</button>
+
+                    <button id="repeat" class="small-control"
+                            title="Repeat">↻</button>
+
+                </div>
+
+                <!-- VOLUME -->
+                <div class="volume-section">
+                    <span>🔈</span>
+                    <input type="range" id="volume"
+                           min="0" max="1" step="0.01" value="0.7">
+                    <span>🔊</span>
+                </div>
+
+                <audio id="audio"></audio>
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <aside class="right-panel">
+
+                <div class="playlist-card" id="playlist-section">
+
+                    <div class="history-heading">
+                        <div>
+                            <span class="eyebrow">YOUR COLLECTION</span>
+                            <h3>My Playlist</h3>
+                        </div>
+
+                        <span class="count" id="song-count">04 TRACKS</span>
+                    </div>
+
+                    <div id="playlist" class="playlist-list"></div>
+
+                </div>
+
+                <div class="inspiration-card">
+                    <span class="eyebrow">DAILY INSPIRATION</span>
+
+                    <div class="inspiration-icon">♫</div>
+
+                    <h3>Music speaks<br>what words can't.</h3>
+
+                    <p>
+                        Let the rhythm take you somewhere
+                        beyond imagination.
+                    </p>
+
+                    <div class="inspiration-footer">
+                        BEATBOX / 001
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <span>⌨</span>
+                    <div>
+                        <strong>Music tip</strong>
+                        <p>Select any track from your playlist to play it.</p>
+                    </div>
+                </div>
+
+            </aside>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>© 2026 BEATBOX</span>
+            <span>BUILT FOR MUSIC & MOMENTS</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
